@@ -96,6 +96,9 @@ ul {
   margin-inline: auto;
 }
 
+/* Lo oculto con el atributo hidden queda oculto aunque tenga display propio. */
+[hidden] { display: none !important; }
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -210,7 +213,8 @@ ul {
 }
 
 .nav-list a:hover,
-.nav-list a[aria-current="true"] {
+.nav-list a[aria-current="true"],
+.nav-list a[aria-current="page"] {
   color: var(--color-accent);
 }
 
@@ -401,7 +405,8 @@ address {
   color: var(--color-muted);
 }
 
-.contact-form {
+.contact-form,
+.formulario {
   display: grid;
   gap: var(--space-3);
   align-content: start;
@@ -415,6 +420,7 @@ address {
 }
 
 .field input,
+.field select,
 .field textarea {
   width: 100%;
   padding: 0.75rem;
@@ -429,6 +435,7 @@ address {
 .field textarea { resize: vertical; }
 
 .field input:focus,
+.field select:focus,
 .field textarea:focus {
   border-color: var(--color-accent);
   outline: none;
@@ -444,7 +451,8 @@ address {
   color: var(--color-error);
 }
 
-.contact-form .button { justify-self: start; }
+.contact-form .button,
+.formulario > .button { justify-self: start; }
 
 .form-status {
   font-weight: 500;
@@ -468,12 +476,183 @@ address {
 
 .site-footer a { color: var(--color-white); }
 
+/* ---------- Acceso para clientes ---------- */
+.button-outline {
+  background: transparent;
+  border-color: var(--color-accent);
+  color: var(--color-accent-dark);
+}
+
+.button-outline:hover {
+  background: var(--color-accent);
+  color: var(--color-white);
+}
+
+.button-peligro {
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+.button-peligro:hover {
+  background: var(--color-error);
+  border-color: var(--color-error);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+}
+
+.acceso h1 {
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+}
+
+.acceso-intro {
+  margin-top: var(--space-1);
+  color: var(--color-muted);
+}
+
+.acceso-aviso {
+  padding: var(--space-2);
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-bg-alt);
+  margin-bottom: var(--space-3);
+}
+
+.js .acceso-sin-js { display: none; }
+
+.acceso-estado:empty { display: none; }
+
+.acceso-estado { margin-bottom: var(--space-3); }
+
+.acceso-panel { margin-top: var(--space-3); }
+
+.acceso-panel > h2 { margin-bottom: var(--space-3); }
+
+.acceso-form { max-width: 28rem; }
+
+.acceso-panel > .note { margin-top: var(--space-3); }
+
+.acceso-sesion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-block: var(--space-2);
+  border-block: 1px solid var(--color-line);
+}
+
+.acceso-pie { margin-top: var(--space-6); }
+
+.form-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.admin-grid {
+  display: grid;
+  gap: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+
+.admin-bloque > h3 { margin-bottom: var(--space-2); }
+
+.obras {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.obra {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-white);
+}
+
+.obra-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1);
+}
+
+.obra h3,
+.obra h4 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--color-dark);
+}
+
+.obra-etapa {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.etapas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--color-muted);
+}
+
+.etapas li {
+  padding-top: 0.4rem;
+  border-top: 3px solid var(--color-line);
+}
+
+.etapas .is-hecha { border-top-color: var(--color-accent); }
+
+.etapas .is-actual {
+  border-top-color: var(--color-accent-dark);
+  color: var(--color-dark);
+  font-weight: 600;
+}
+
+.obra-datos {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem var(--space-2);
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.obra-datos dt { color: var(--color-muted); }
+
+.obra-datos dd { margin: 0; }
+
+.obra-notas {
+  white-space: pre-line;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-line);
+}
+
+.obra-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
 /* ==========================================================================
    Tabletas (≥ 40rem / 640px)
    ========================================================================== */
 @media (min-width: 40rem) {
   .gallery { grid-template-columns: repeat(2, 1fr); }
   .hero { padding-block: 6rem; }
+  .etapas { grid-template-columns: repeat(6, 1fr); }
+  .obras { grid-template-columns: repeat(2, 1fr); }
 }
 
 /* ==========================================================================
@@ -505,6 +684,8 @@ address {
   .cards { grid-template-columns: repeat(3, 1fr); }
 
   .gallery { grid-template-columns: repeat(3, 1fr); }
+
+  .admin-grid { grid-template-columns: 1fr 1fr; }
 
   .contact {
     grid-template-columns: 1fr 1.3fr;

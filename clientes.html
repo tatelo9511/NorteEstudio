@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acceso para clientes · Norte Estudio</title>
+  <meta name="description" content="Acceso privado para que los clientes de Norte Estudio, un estudio ficticio, sigan el avance de su obra.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Norte Estudio, ir al inicio">
+        <img src="img/logo.svg" alt="" width="32" height="32">
+        <span>Norte Estudio</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="visually-hidden">Abrir menú</span>
+      </button>
+
+      <nav class="site-nav" aria-label="Principal">
+        <ul id="menu-principal" class="nav-list">
+          <li><a href="index.html#servicios">Servicios</a></li>
+          <li><a href="index.html#proyectos">Proyectos</a></li>
+          <li><a href="index.html#contacto">Contacto</a></li>
+          <li><a href="clientes.html" aria-current="page">Clientes</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="section acceso">
+    <div class="container">
+      <header class="section-header">
+        <p class="eyebrow">Área privada</p>
+        <h1>Acceso para clientes</h1>
+        <p class="acceso-intro">Seguí el avance de tu obra: etapa actual, notas del estudio y próxima entrega.</p>
+      </header>
+
+      <p class="acceso-aviso acceso-sin-js">
+        El acceso para clientes necesita JavaScript activado en el navegador.
+        Podés seguir viendo el resto del sitio desde el menú.
+      </p>
+
+      <p class="acceso-aviso" id="acceso-sin-config" hidden>
+        El acceso todavía no está conectado a la base de datos.
+        Falta completar la dirección y la clave pública de Supabase en <code>js/main.js</code>.
+      </p>
+
+      <p class="form-status acceso-estado" id="acceso-estado" role="status"></p>
+
+      <!-- Ingreso -->
+      <section id="panel-ingreso" class="acceso-panel" aria-labelledby="titulo-ingreso" hidden>
+        <h2 id="titulo-ingreso">Ingresar</h2>
+        <form class="formulario acceso-form" id="form-ingreso" novalidate>
+          <div class="field">
+            <label for="ingreso-correo">Correo electrónico</label>
+            <input id="ingreso-correo" name="correo" type="email" autocomplete="username" required>
+          </div>
+          <div class="field">
+            <label for="ingreso-clave">Contraseña</label>
+            <input id="ingreso-clave" name="clave" type="password" autocomplete="current-password" required>
+          </div>
+          <button class="button" type="submit">Ingresar</button>
+          <p class="field-error" id="ingreso-error" aria-live="polite"></p>
+        </form>
+        <p class="note">Las cuentas las crea el estudio. Si no tenés acceso, escribinos desde la página de contacto.</p>
+      </section>
+
+      <!-- Barra de sesión -->
+      <div id="sesion" class="acceso-sesion" hidden>
+        <p>Sesión iniciada como <strong id="sesion-nombre"></strong></p>
+        <button class="button button-outline" type="button" id="boton-salir">Salir</button>
+      </div>
+
+      <!-- Vista del cliente -->
+      <section id="panel-cliente" class="acceso-panel" aria-labelledby="titulo-cliente" hidden>
+        <h2 id="titulo-cliente">Tu obra</h2>
+        <p class="note" id="cliente-vacio" hidden>Todavía no hay obras cargadas a tu nombre.</p>
+        <ul class="obras" id="lista-obras-cliente"></ul>
+      </section>
+
+      <!-- Panel del administrador -->
+      <section id="panel-admin" class="acceso-panel" aria-labelledby="titulo-admin" hidden>
+        <h2 id="titulo-admin">Panel del estudio</h2>
+
+        <div class="admin-grid">
+          <section class="admin-bloque" aria-labelledby="titulo-nuevo-cliente">
+            <h3 id="titulo-nuevo-cliente">Nuevo cliente</h3>
+            <form class="formulario" id="form-cliente" novalidate>
+              <div class="field">
+                <label for="cliente-nombre">Nombre</label>
+                <input id="cliente-nombre" name="nombre" type="text" required>
+              </div>
+              <div class="field">
+                <label for="cliente-correo">Correo electrónico</label>
+                <input id="cliente-correo" name="correo" type="email" autocomplete="off" required>
+              </div>
+              <div class="field">
+                <label for="cliente-clave">Contraseña inicial (mínimo 8 caracteres)</label>
+                <input id="cliente-clave" name="clave" type="text" autocomplete="off" minlength="8" required>
+              </div>
+              <button class="button" type="submit">Crear cliente</button>
+              <p class="field-error" id="cliente-error" aria-live="polite"></p>
+            </form>
+          </section>
+
+          <section class="admin-bloque" aria-labelledby="titulo-form-obra">
+            <h3 id="titulo-form-obra">Cargar obra</h3>
+            <form class="formulario" id="form-obra" novalidate>
+              <input type="hidden" id="obra-id" name="id">
+              <div class="field">
+                <label for="obra-cliente">Cliente</label>
+                <select id="obra-cliente" name="cliente_id" required></select>
+              </div>
+              <div class="field">
+                <label for="obra-nombre">Nombre de la obra</label>
+                <input id="obra-nombre" name="nombre" type="text" required>
+              </div>
+              <div class="field">
+                <label for="obra-etapa">Etapa</label>
+                <select id="obra-etapa" name="etapa" required>
+                  <option>Anteproyecto</option>
+                  <option>Proyecto</option>
+                  <option>Permisos</option>
+                  <option>Obra</option>
+                  <option>Terminaciones</option>
+                  <option>Entregada</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="obra-entrega">Próxima entrega</label>
+                <input id="obra-entrega" name="proxima_entrega" type="date">
+              </div>
+              <div class="field">
+                <label for="obra-notas">Notas para el cliente</label>
+                <textarea id="obra-notas" name="notas" rows="4"></textarea>
+              </div>
+              <div class="form-acciones">
+                <button class="button" type="submit" id="obra-guardar">Guardar obra</button>
+                <button class="button button-outline" type="button" id="obra-cancelar" hidden>Cancelar edición</button>
+              </div>
+              <p class="field-error" id="obra-error" aria-live="polite"></p>
+            </form>
+          </section>
+        </div>
+
+        <section class="admin-bloque" aria-labelledby="titulo-lista-obras">
+          <h3 id="titulo-lista-obras">Obras cargadas</h3>
+          <p class="note" id="admin-vacio" hidden>Todavía no hay obras cargadas.</p>
+          <ul class="obras" id="lista-obras-admin"></ul>
+        </section>
+      </section>
+
+      <p class="note acceso-pie">Sitio de práctica: los clientes y las obras son ficticios.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="anio">2026</span> Norte Estudio. Arquitectura con oficio. Sitio de práctica con contenido ficticio.</p>
+      <a href="index.html">Volver al inicio</a>
+    </div>
+  </footer>
+</body>
+</html>
