@@ -135,16 +135,20 @@ ul {
   background: var(--color-accent);
   color: var(--color-white);
   font: inherit;
-  font-weight: 500;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
-  transition: background var(--transition), color var(--transition), border-color var(--transition);
+  transition: background var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
 }
 
 .button:hover {
   background: var(--color-accent-dark);
   border-color: var(--color-accent-dark);
   color: var(--color-white);
+  transform: translateY(-2px);
 }
 
 .button-ghost {
