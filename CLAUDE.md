@@ -54,3 +54,12 @@ El sitio debe funcionar abriendo `index.html` directamente en el navegador, sin 
 - No incluir datos reales de contacto: ni teléfonos, correos, direcciones ni perfiles de redes sociales reales.
 - Usar marcadores evidentes, por ejemplo `contacto@ejemplo.com`, dominios reservados como `example.com`, y teléfonos o direcciones claramente inventados.
 - El formulario de contacto no envía datos a ningún servicio; solo se valida en el navegador.
+
+## Versionado y rollback
+
+El código vive en GitHub (`tatelo9511/norteestudio`). La rama `main` siempre tiene la versión publicada y estable.
+
+- **Cambios nuevos:** cada mejora o corrección se hace en una rama aparte y llega a `main` mediante un pull request que Marcelo revisa y aprueba. Nunca se sube directo a `main`.
+- **Versiones estables:** cuando `main` queda bien probado, se marca con un tag numerado (`v1.0`, `v1.1`, `v2.0`…). Cambios chicos suben el segundo número; cambios grandes, el primero.
+- **Rollback:** si se detecta un fallo, se vuelve al último tag bueno. Se hace con un pull request que revierte los cambios desde ese tag (`git revert`), sin borrar historia, para que quede registro de qué se deshizo y por qué.
+- Antes de crear un tag nuevo, revisar que el sitio funcione abriendo `index.html` en el navegador, en escritorio y en móvil.
