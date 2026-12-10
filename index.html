@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Norte Estudio · Arquitectura</title>
+  <meta name="description" content="Norte Estudio es un estudio de arquitectura ficticio dedicado a vivienda, espacios de trabajo y rehabilitación.">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Norte Estudio, ir al inicio">
+        <img src="img/logo.svg" alt="" width="32" height="32">
+        <span>Norte Estudio</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="visually-hidden">Abrir menú</span>
+      </button>
+
+      <nav class="site-nav" aria-label="Principal">
+        <ul id="menu-principal" class="nav-list">
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section id="inicio" class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow">Estudio de arquitectura</p>
+        <h1>Espacios claros, pensados para durar.</h1>
+        <p class="hero-text">
+          En Norte Estudio diseñamos viviendas, lugares de trabajo y rehabilitaciones
+          con una idea sencilla: la buena arquitectura se nota en cómo se vive,
+          no en cuánto se adorna.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="#proyectos">Ver proyectos</a>
+          <a class="button button-ghost" href="#contacto">Hablemos</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicios" class="section" aria-labelledby="titulo-servicios">
+      <div class="container">
+        <header class="section-header">
+          <p class="eyebrow">Qué hacemos</p>
+          <h2 id="titulo-servicios">Servicios</h2>
+        </header>
+
+        <ul class="cards">
+          <li>
+            <article class="card">
+              <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z M9 20v-6h6v6"/></svg>
+              <h3>Arquitectura residencial</h3>
+              <p>Casas y viviendas colectivas a medida, desde el anteproyecto hasta la dirección de obra.</p>
+            </article>
+          </li>
+          <li>
+            <article class="card">
+              <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18 M5 20V8h6v12 M11 20V4h8v16 M14 8h2 M14 12h2 M14 16h2"/></svg>
+              <h3>Espacios de trabajo</h3>
+              <p>Oficinas y locales que ordenan el día a día de los equipos y cuidan la luz natural.</p>
+            </article>
+          </li>
+          <li>
+            <article class="card">
+              <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10l8-6 8 6v10z M4 14h16 M10 20v-6"/></svg>
+              <h3>Rehabilitación</h3>
+              <p>Recuperamos edificios existentes, mejorando su eficiencia sin borrar su historia.</p>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="proyectos" class="section section-alt" aria-labelledby="titulo-proyectos">
+      <div class="container">
+        <header class="section-header">
+          <p class="eyebrow">Obra reciente</p>
+          <h2 id="titulo-proyectos">Proyectos</h2>
+        </header>
+
+        <ul class="gallery">
+          <li>
+            <figure class="project">
+              <img src="img/proyectos/casa-lomas.svg" alt="Ilustración de una casa de una planta con cubierta plana y grandes ventanales" width="800" height="600" loading="lazy">
+              <figcaption>
+                <h3>Casa Lomas</h3>
+                <p>Vivienda unifamiliar · 2025</p>
+              </figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="project">
+              <img src="img/proyectos/oficinas-ribera.svg" alt="Ilustración de un edificio de oficinas de cuatro plantas con fachada de lamas verticales" width="800" height="600" loading="lazy">
+              <figcaption>
+                <h3>Oficinas Ribera</h3>
+                <p>Espacio de trabajo · 2024</p>
+              </figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="project">
+              <img src="img/proyectos/taller-almacen.svg" alt="Ilustración de una antigua nave industrial con cubierta a dos aguas rehabilitada como taller" width="800" height="600" loading="lazy">
+              <figcaption>
+                <h3>Taller Almacén</h3>
+                <p>Rehabilitación · 2023</p>
+              </figcaption>
+            </figure>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contacto" class="section" aria-labelledby="titulo-contacto">
+      <div class="container contact">
+        <div class="contact-info">
+          <header class="section-header">
+            <p class="eyebrow">Escríbenos</p>
+            <h2 id="titulo-contacto">Contacto</h2>
+          </header>
+          <p>Cuéntanos tu proyecto y te responderemos en pocos días.</p>
+          <address>
+            <p>Calle Ejemplo 123, Ciudad Ficticia</p>
+            <p><a href="mailto:contacto@example.com">contacto@example.com</a></p>
+            <p>+00 000 000 000</p>
+          </address>
+          <p class="note">Datos de ejemplo: este estudio es ficticio.</p>
+        </div>
+
+        <form class="contact-form" action="#" method="post" novalidate>
+          <div class="field">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" type="text" autocomplete="name" required>
+            <p class="field-error" id="nombre-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="correo">Correo electrónico</label>
+            <input id="correo" name="correo" type="email" autocomplete="email" required>
+            <p class="field-error" id="correo-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+            <p class="field-error" id="mensaje-error" aria-live="polite"></p>
+          </div>
+          <button class="button" type="submit">Enviar mensaje</button>
+          <p class="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="anio">2026</span> Norte Estudio. Proyecto ficticio.</p>
+      <a href="#inicio">Volver arriba</a>
+    </div>
+  </footer>
+</body>
+</html>
