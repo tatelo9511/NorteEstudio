@@ -11,7 +11,7 @@
 // deciden las reglas de la base (ver supabase/esquema.sql).
 // NUNCA pegar acá la clave secreta ("secret" o "service_role").
 var NORTE_SUPABASE = {
-  url: "",   // por ejemplo: "https://abcdefghijk.supabase.co"
+  url: "https://kjsnzgtjsvknycraevia.supabase.co",
   clave: ""  // por ejemplo: "sb_publishable_..."
 };
 
