@@ -12,7 +12,7 @@
 // NUNCA pegar acá la clave secreta ("secret" o "service_role").
 var NORTE_SUPABASE = {
   url: "https://kjsnzgtjsvknycraevia.supabase.co",
-  clave: ""  // por ejemplo: "sb_publishable_..."
+  clave: "sb_publishable_o6IVn80-_pRSUMy_ruCrng_9XggY1Km"
 };
 
 (function () {
