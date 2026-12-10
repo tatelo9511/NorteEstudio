@@ -63,6 +63,20 @@ El sitio debe funcionar abriendo `index.html` directamente en el navegador, sin 
 - El formulario de contacto no envía datos a ningún servicio; solo se valida en el navegador.
 - Los clientes y obras que se carguen en el acceso de clientes también son inventados.
 
+### Seguridad (OWASP Top 10)
+Todo cambio se revisa contra la edición vigente del OWASP Top 10 (hoy la de 2025) antes de llegar a `main`. En la descripción del pull request se anota qué categorías toca el cambio y cómo se cuidaron, o "sin impacto de seguridad" si no toca ninguna.
+
+- **A01 Control de acceso:** quién ve o cambia qué lo deciden las reglas por fila de `supabase/esquema.sql`. Toda tabla nueva lleva RLS activado y sus reglas en el mismo cambio. Nadie puede darse permisos de administrador desde el sitio.
+- **A02 Configuración:** no abrir registros, permisos ni funciones de Supabase más de lo necesario. Si un cambio necesita tocar el panel de Supabase, se documenta en `supabase/GUIA.md`.
+- **A03 Cadena de suministro:** se mantiene la regla de cero dependencias externas (salvo Supabase por `fetch`).
+- **A04 Criptografía:** todo por HTTPS. Ninguna clave secreta, contraseña ni token en el repo ni en la historia de git.
+- **A05 Inyección (XSS):** los datos que vienen de la base o de formularios se muestran con `textContent`, nunca con `innerHTML`, `insertAdjacentHTML`, `document.write` ni `eval`. En las direcciones de la API, los valores van con `encodeURIComponent`.
+- **A06 Diseño inseguro:** las funciones nuevas que manejan datos de clientes se piensan primero desde "qué pasaría si alguien que no es cliente lo intenta".
+- **A07 Autenticación:** las reglas de contraseña y sesión las impone Supabase, no solo el navegador.
+- **A08 Integridad:** nada de scripts de otros sitios; los cambios llegan a `main` solo por pull request revisado.
+- **A09 Registro y alertas:** si un cambio afecta el acceso de clientes, se indica en la guía qué revisar en los registros de Supabase.
+- **A10 Errores:** los errores se muestran al usuario con mensajes simples, sin detalles técnicos, y el sitio no queda en un estado a medias.
+
 ## Versionado y rollback
 
 El código vive en GitHub (`tatelo9511/norteestudio`). La rama `main` siempre tiene la versión publicada y estable.
