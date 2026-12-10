@@ -10,6 +10,10 @@ Sitio web estático para **Norte Estudio**, un estudio de arquitectura ficticio.
 norte-estudio/
 ├── CLAUDE.md           Este archivo
 ├── index.html          Página única: encabezado, portada, servicios, proyectos y contacto
+├── clientes.html       Acceso para clientes y panel del estudio (administrador)
+├── supabase/
+│   ├── esquema.sql     Tablas y reglas de seguridad de la base (se ejecuta en Supabase)
+│   └── GUIA.md         Pasos para configurar Supabase
 ├── css/
 │   └── styles.css      Único archivo de estilos (variables, base, componentes)
 ├── js/
@@ -49,11 +53,15 @@ El sitio debe funcionar abriendo `index.html` directamente en el navegador, sin 
 - Nada de frameworks, librerías, CDN, gestores de paquetes ni herramientas de compilación.
 - Sin fuentes, íconos ni scripts cargados desde servicios externos: usar fuentes del sistema y SVG locales.
 - Todos los recursos (imágenes, íconos) viven dentro del proyecto.
+- **Única excepción: Supabase**, para el acceso de clientes (`clientes.html`). GitHub Pages no puede guardar datos, así que el login y la base viven en Supabase. Se le habla directo con `fetch`, sin su librería ni ningún CDN.
+- En el repo (que es público) solo puede ir la dirección del proyecto y la clave **pública** (`sb_publishable_...`). Nunca la clave secreta (`secret` o `service_role`) ni la contraseña de la base.
+- La seguridad del acceso se define en la base (`supabase/esquema.sql`, reglas por fila), nunca solo en el navegador.
 
 ### Contenido ficticio
 - No incluir datos reales de contacto: ni teléfonos, correos, direcciones ni perfiles de redes sociales reales.
 - Usar marcadores evidentes, por ejemplo `contacto@ejemplo.com`, dominios reservados como `example.com`, y teléfonos o direcciones claramente inventados.
 - El formulario de contacto no envía datos a ningún servicio; solo se valida en el navegador.
+- Los clientes y obras que se carguen en el acceso de clientes también son inventados.
 
 ## Versionado y rollback
 
